@@ -3,16 +3,18 @@
  */
 
 import {useEffect, useId, useMemo, useState} from 'react';
+import {useRouter} from 'next/router';
 import styles from './ChatbotDock.module.css';
 
 const normalizeOrigin = (value: string) => value.replace(/\/+$/, '');
 const DEFAULT_ORIGIN = normalizeOrigin(
-  process.env.NEXT_PUBLIC_CHATBOT_ORIGIN || 'http://localhost:5174'
+  process.env.NEXT_PUBLIC_CHATBOT_ORIGIN || 'http://localhost:5173'
 );
 
 const buildEmbedUrl = (origin: string) => `${origin}/?embed=react-docs`;
 
 export function ChatbotDock() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -47,9 +49,34 @@ export function ChatbotDock() {
     };
   }, [isOpen]);
 
+  // Lắng nghe navigation requests từ chatbot iframe
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Security: Verify origin
+      const allowedOrigin = normalizeOrigin(DEFAULT_ORIGIN);
+      if (event.origin !== allowedOrigin) {
+        return;
+      }
+
+      // Handle navigation từ chatbot
+      if (event.data?.type === 'NAVIGATE_TO') {
+        const url = event.data.url;
+        if (url) {
+          console.log('[ChatbotDock] Client-side navigating to:', url);
+          // Dùng Next.js router để navigate KHÔNG reload page
+          // Chatbot iframe và state được preserve hoàn toàn
+          router.push(url);
+        }
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [router]);
+
   useEffect(() => {
     if (!isOpen) {
-      return;
+      return undefined;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -74,6 +101,7 @@ export function ChatbotDock() {
       }, 10000);
       return () => clearTimeout(timeout);
     }
+    return undefined;
   }, [isOpen, isLoaded, iframeSrc]);
 
   return (

@@ -768,13 +768,14 @@ body.chatbot-open {
   overflow-x: hidden;
 }
 
-body.chatbot-open main {
+/* Thu toàn bộ nội dung chính về bên trái khi chatbot mở */
+body.chatbot-open #__next {
   margin-right: 480px;
   transition: margin-right 0.3s ease-out;
 }
 
 @media (max-width: 768px) {
-  body.chatbot-open main {
+  body.chatbot-open #__next {
     margin-right: 0;
   }
 }
