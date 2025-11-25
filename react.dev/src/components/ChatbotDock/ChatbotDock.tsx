@@ -8,7 +8,7 @@ import styles from './ChatbotDock.module.css';
 
 const normalizeOrigin = (value: string) => value.replace(/\/+$/, '');
 const DEFAULT_ORIGIN = normalizeOrigin(
-  process.env.NEXT_PUBLIC_CHATBOT_ORIGIN || 'http://localhost:5173'
+  process.env.NEXT_PUBLIC_CHATBOT_ORIGIN || 'http://localhost:5000'
 );
 
 const buildEmbedUrl = (origin: string) => `${origin}/?embed=react-docs`;

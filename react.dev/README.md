@@ -20,7 +20,7 @@ This repo contains the source code and documentation powering [react.dev](https:
 ### Running locally
 
 1. `yarn dev` to start the development server (powered by [Next.js](https://nextjs.org/))
-1. `open http://localhost:3000` to open the site in your favorite browser
+1. `open http://localhost:4000` to open the site in your favorite browser
 
 ## Contributing
 
