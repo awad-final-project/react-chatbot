@@ -1,0 +1,2175 @@
+Waiting for Postgres (db:5432)...
+Connection to db (172.22.0.4) 5432 port [tcp/postgresql] succeeded!
+✓ Postgres is up.
+Waiting for Redis (redis:6379)...
+Connection to redis (172.22.0.3) 6379 port [tcp/redis] succeeded!
+✓ Redis is up.
+Creating migrations...
+Invalid line: ﻿# Django
+No changes detected
+Applying migrations...
+Invalid line: ﻿# Django
+Operations to perform:
+  Apply all migrations: accounts, admin, auth, contenttypes, sessions, tests, token_blacklist
+Running migrations:
+  No migrations to apply.
+Invalid line: ﻿# Django
+Superuser 'admin' already exists with status=V. Skipping creation.
+Seeding data from init/*.sql files...
+  Running /app/init/seed_01_users.sql...
+psql:/app/init/seed_01_users.sql:35: ERROR:  duplicate key value violates unique constraint "user_pkey"
+DETAIL:  Key (id)=(1000) already exists.
+  Running /app/init/seed_02_teacher.sql...
+psql:/app/init/seed_02_teacher.sql:20: ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+DETAIL:  Key (user_id)=(1015) already exists.
+  Running /app/init/seed_03_student.sql...
+psql:/app/init/seed_03_student.sql:14: ERROR:  duplicate key value violates unique constraint "student_pkey"
+DETAIL:  Key (user_id)=(1006) already exists.
+  Running /app/init/seed_04_receptive_test.sql...
+psql:/app/init/seed_04_receptive_test.sql:7: ERROR:  duplicate key value violates unique constraint "test_pkey"
+DETAIL:  Key (id)=(1) already exists.
+psql:/app/init/seed_04_receptive_test.sql:11: ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+DETAIL:  Key (test_id)=(1) already exists.
+psql:/app/init/seed_04_receptive_test.sql:16: ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+DETAIL:  Key (id)=(1) already exists.
+psql:/app/init/seed_04_receptive_test.sql:21: ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+DETAIL:  Key (id)=(1) already exists.
+psql:/app/init/seed_04_receptive_test.sql:28: ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+DETAIL:  Key (id)=(1) already exists.
+  Running /app/init/seed_05_productive_test.sql...
+psql:/app/init/seed_05_productive_test.sql:7: ERROR:  duplicate key value violates unique constraint "test_pkey"
+DETAIL:  Key (id)=(2) already exists.
+psql:/app/init/seed_05_productive_test.sql:11: ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+DETAIL:  Key (test_id)=(2) already exists.
+  Running /app/init/seed_completed_bonus.sql...
+INSERT 0 0
+  Running /app/init/seed_multi_part_tests.sql...
+UPDATE 1
+UPDATE 1
+UPDATE 1
+DELETE 3
+DELETE 3
+UPDATE 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 1
+INSERT 0 3
+INSERT 0 9
+UPDATE 1
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 8
+ setval 
+--------
+    101
+(1 row)
+
+ setval 
+--------
+    116
+(1 row)
+
+ setval 
+--------
+    380
+(1 row)
+
+  Running /app/init/seed_reading_tests.sql...
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 0
+UPDATE 1
+UPDATE 1
+psql:/app/init/seed_reading_tests.sql:51: ERROR:  insert or update on table "receptive_answer" violates foreign key constraint "receptive_answer_receptive_question_i_04d3b6f6_fk_receptive"
+DETAIL:  Key (receptive_question_id)=(2) is not present in table "receptive_question".
+psql:/app/init/seed_reading_tests.sql:57: ERROR:  duplicate key value violates unique constraint "test_pkey"
+DETAIL:  Key (id)=(3) already exists.
+psql:/app/init/seed_reading_tests.sql:60: ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+DETAIL:  Key (test_id)=(3) already exists.
+psql:/app/init/seed_reading_tests.sql:71: ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+DETAIL:  Key (id)=(3) already exists.
+psql:/app/init/seed_reading_tests.sql:78: ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+DETAIL:  Key (id)=(3) already exists.
+INSERT 0 20
+psql:/app/init/seed_reading_tests.sql:106: ERROR:  duplicate key value violates unique constraint "test_pkey"
+DETAIL:  Key (id)=(4) already exists.
+psql:/app/init/seed_reading_tests.sql:109: ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+DETAIL:  Key (test_id)=(4) already exists.
+psql:/app/init/seed_reading_tests.sql:115: ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+DETAIL:  Key (id)=(4) already exists.
+psql:/app/init/seed_reading_tests.sql:122: ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+DETAIL:  Key (id)=(8) already exists.
+INSERT 0 5
+psql:/app/init/seed_reading_tests.sql:136: ERROR:  duplicate key value violates unique constraint "test_pkey"
+DETAIL:  Key (id)=(5) already exists.
+psql:/app/init/seed_reading_tests.sql:139: ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+DETAIL:  Key (test_id)=(5) already exists.
+psql:/app/init/seed_reading_tests.sql:151: ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+DETAIL:  Key (id)=(5) already exists.
+psql:/app/init/seed_reading_tests.sql:157: ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+DETAIL:  Key (id)=(13) already exists.
+INSERT 0 16
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+    101
+(1 row)
+
+ setval 
+--------
+    116
+(1 row)
+
+ setval 
+--------
+    426
+(1 row)
+
+  Running /app/init/seed_writing_criteria.sql...
+INSERT 0 0
+✓ SQL seed files executed.
+Updating database sequences...
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+    101
+(1 row)
+
+ setval 
+--------
+    116
+(1 row)
+
+ setval 
+--------
+    426
+(1 row)
+
+✓ Sequences updated.
+Invalid line: ﻿# Django
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 09:18:09
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 09:18:53] "GET /api/docs/ HTTP/1.1" 200 4648
+/app/accounts/views/admin.py: Warning [AdminListUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/admin.py: Warning [AdminRetrieveUpdateDestroyUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/password.py: Warning [ChangePasswordAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/student.py: Warning [StudentRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/teacher.py: Warning [TeacherRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_test_details". Consider using a type hint or @extend_schema_field. Defaulting to string.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_created_by". Consider using a type hint or @extend_schema_field. Defaulting to string.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "skill". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Skill309Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "level". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Level2b5Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "role". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Role65eEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "type". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Type2efEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "status". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Status9c4Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "action". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Action709Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+[08/Feb/2026 09:18:55] "GET /api/schema/ HTTP/1.1" 200 245145
+[08/Feb/2026 09:42:07] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 09:42:07] "POST /api/tests/overview HTTP/1.1" 401 172
+[08/Feb/2026 09:49:44] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 09:49:44] "POST /api/tests/overview HTTP/1.1" 401 172
+[08/Feb/2026 10:18:09] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 10:18:09] "POST /api/tests/overview HTTP/1.1" 401 172
+[08/Feb/2026 10:38:57] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 10:38:57] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[08/Feb/2026 11:10:42] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 11:10:42] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[08/Feb/2026 15:10:31] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+[08/Feb/2026 15:10:31] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:10:32] "GET /api/tests/overview HTTP/1.1" 500 184151
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:10:32] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:23:32] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:23:32] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:33:55] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:33:56] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:38:54] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:38:54] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:47:06] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:47:06] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:47:30] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:47:31] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 15:59:18] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 15:59:19] "GET /api/tests/overview HTTP/1.1" 500 184151
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:03:32] "HEAD /api/tests/overview HTTP/1.1" 500 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 214, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:03:32] "GET /api/tests/overview HTTP/1.1" 500 182366
+/app/tests/views/overview_tests.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:08:20
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:12:42] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:12:42] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 16:14:44] "GET /api/docs/ HTTP/1.1" 200 4648
+/app/accounts/views/admin.py: Warning [AdminListUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/admin.py: Warning [AdminRetrieveUpdateDestroyUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/password.py: Warning [ChangePasswordAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/student.py: Warning [StudentRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/teacher.py: Warning [TeacherRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_test_details". Consider using a type hint or @extend_schema_field. Defaulting to string.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_created_by". Consider using a type hint or @extend_schema_field. Defaulting to string.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "skill". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Skill309Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "level". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Level2b5Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "role". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Role65eEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "type". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Type2efEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "status". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Status9c4Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "action". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Action709Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+[08/Feb/2026 16:14:46] "GET /api/schema/ HTTP/1.1" 200 245145
+/app/tests/views/overview_tests.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:17:12
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:18:59] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:18:59] "GET /api/tests/overview HTTP/1.1" 500 184151
+[08/Feb/2026 16:19:00] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:19:00] "GET /api/tests/overview HTTP/1.1" 500 184151
+/app/tests/serializers/test.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:21:04
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+/app/tests/views/overview_tests.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:21:16
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+/app/tests/views/overview_tests.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:21:23
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:21:40] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 65, in get_created_by
+    "avatar": user.avatar.url if user.avatar else None,
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 70, in url
+    return self.storage.url(self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 310, in url
+    blob = self.bucket.blob(name)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 156, in bucket
+    self._bucket = self.client.bucket(self.bucket_name)
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 150, in client
+    self._client = Client(project=self.project_id, credentials=self.credentials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/client.py", line 265, in __init__
+    super(Client, self).__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 340, in __init__
+    Client.__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 197, in __init__
+    credentials, _ = google.auth.default(scopes=scopes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/auth/_default.py", line 752, in default
+    raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
+google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
+[08/Feb/2026 16:21:43] "GET /api/tests/overview HTTP/1.1" 500 177942
+[08/Feb/2026 16:24:49] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+[08/Feb/2026 16:24:50] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 65, in get_created_by
+    "avatar": user.avatar.url if user.avatar else None,
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 70, in url
+    return self.storage.url(self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 310, in url
+    blob = self.bucket.blob(name)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 156, in bucket
+    self._bucket = self.client.bucket(self.bucket_name)
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 150, in client
+    self._client = Client(project=self.project_id, credentials=self.credentials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/client.py", line 265, in __init__
+    super(Client, self).__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 340, in __init__
+    Client.__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 197, in __init__
+    credentials, _ = google.auth.default(scopes=scopes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/auth/_default.py", line 752, in default
+    raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
+google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
+[08/Feb/2026 16:24:52] "GET /api/tests/overview HTTP/1.1" 500 177942
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 65, in get_created_by
+    "avatar": user.avatar.url if user.avatar else None,
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 70, in url
+    return self.storage.url(self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 310, in url
+    blob = self.bucket.blob(name)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 156, in bucket
+    self._bucket = self.client.bucket(self.bucket_name)
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 150, in client
+    self._client = Client(project=self.project_id, credentials=self.credentials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/client.py", line 265, in __init__
+    super(Client, self).__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 340, in __init__
+    Client.__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 197, in __init__
+    credentials, _ = google.auth.default(scopes=scopes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/auth/_default.py", line 752, in default
+    raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
+google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
+[08/Feb/2026 16:24:53] "GET /api/tests/overview HTTP/1.1" 500 177942
+/app/tests/serializers/test.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:25:11
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:28:12] "OPTIONS /api/tests/overview HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 48, in get_test_details
+    return ReceptiveTestSerializer(receptive_test).data
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 573, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 525, in to_representation
+    for field in fields:
+                 ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 386, in _readable_fields
+    for field in self.fields.values():
+                 ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 374, in fields
+    for key, value in self.get_fields().items():
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1105, in get_fields
+    field_class, field_kwargs = self.build_field(
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1251, in build_field
+    return self.build_unknown_field(field_name, model_class)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 1369, in build_unknown_field
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Field name `base_qualified_bonus` is not valid for model `ReceptiveTest` in `tests.serializers.test.ReceptiveTestSerializer`.
+[08/Feb/2026 16:28:12] "GET /api/tests/overview HTTP/1.1" 500 184151
+/app/tests/serializers/test.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:30:12
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+/app/tests/views/overview_tests.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:30:32
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:32:51] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:32:52] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 65, in get_created_by
+    "avatar": user.avatar.url if user.avatar else None,
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 70, in url
+    return self.storage.url(self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 310, in url
+    blob = self.bucket.blob(name)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 156, in bucket
+    self._bucket = self.client.bucket(self.bucket_name)
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 150, in client
+    self._client = Client(project=self.project_id, credentials=self.credentials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/client.py", line 265, in __init__
+    super(Client, self).__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 340, in __init__
+    Client.__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 197, in __init__
+    credentials, _ = google.auth.default(scopes=scopes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/auth/_default.py", line 752, in default
+    raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
+google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
+[08/Feb/2026 16:32:54] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 500 178333
+Internal Server Error: /api/tests/overview
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/tests/views/overview_tests.py", line 215, in get
+    return super().get(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/generics.py", line 243, in get
+    return self.list(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/mixins.py", line 43, in list
+    return self.get_paginated_response(serializer.data)
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 797, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 251, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 716, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/serializers.py", line 540, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/rest_framework/fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "/app/tests/serializers/test.py", line 65, in get_created_by
+    "avatar": user.avatar.url if user.avatar else None,
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/db/models/fields/files.py", line 70, in url
+    return self.storage.url(self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 310, in url
+    blob = self.bucket.blob(name)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 156, in bucket
+    self._bucket = self.client.bucket(self.bucket_name)
+                   ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/storages/backends/gcloud.py", line 150, in client
+    self._client = Client(project=self.project_id, credentials=self.credentials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/storage/client.py", line 265, in __init__
+    super(Client, self).__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 340, in __init__
+    Client.__init__(
+  File "/usr/local/lib/python3.12/site-packages/google/cloud/client/__init__.py", line 197, in __init__
+    credentials, _ = google.auth.default(scopes=scopes)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/google/auth/_default.py", line 752, in default
+    raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
+google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
+[08/Feb/2026 16:32:55] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 500 178333
+/app/english_app/settings.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 08, 2026 - 16:35:10
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[08/Feb/2026 16:41:38] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:41:38] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:41:49] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 16:41:49] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 16:41:49] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 16:41:49] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 16:41:52] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:41:52] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:41:52] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:41:52] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:49:33] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:49:33] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:52:30] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:52:30] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:55:14] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:55:14] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 16:59:09] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 16:59:09] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:11:38] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:11:38] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:13:57] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:13:57] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:25:22] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:25:23] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:35:14] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:35:14] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:50:34] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:50:35] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:57:58] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 17:57:58] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 17:57:58] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 17:57:58] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 17:58:00] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:00] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:00] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:58:00] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:58:02] "OPTIONS /api/tests/full-test/receptive/4 HTTP/1.1" 200 0
+[08/Feb/2026 17:58:02] "OPTIONS /api/tests/full-test/receptive/4 HTTP/1.1" 200 0
+[08/Feb/2026 17:58:02] "GET /api/tests/full-test/receptive/4 HTTP/1.1" 200 4691
+[08/Feb/2026 17:58:02] "GET /api/tests/full-test/receptive/4 HTTP/1.1" 200 4691
+[08/Feb/2026 17:58:04] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:04] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:04] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:58:04] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:58:05] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 17:58:05] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 17:58:05] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[08/Feb/2026 17:58:05] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[08/Feb/2026 17:58:10] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:10] "OPTIONS /api/tests/overview?skill=R&type=R HTTP/1.1" 200 0
+[08/Feb/2026 17:58:10] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 17:58:10] "GET /api/tests/overview?skill=R&type=R HTTP/1.1" 200 1732
+[08/Feb/2026 18:00:51] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:00:51] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:01:10] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:01:11] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:13] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A1&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:13] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A1&status=P HTTP/1.1" 200 887
+[08/Feb/2026 18:03:16] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A2&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:16] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A2&status=P HTTP/1.1" 200 52
+[08/Feb/2026 18:03:17] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A2&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:17] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A2&status=P HTTP/1.1" 200 52
+[08/Feb/2026 18:03:18] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B1&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:18] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B1&status=P HTTP/1.1" 200 896
+[08/Feb/2026 18:03:19] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B2&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:19] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B2&status=P HTTP/1.1" 200 52
+[08/Feb/2026 18:03:21] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:21] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:23] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:23] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:26] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:26] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:30] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:30] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:34] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:03:34] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:03:34] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 18:03:34] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 18:03:35] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:35] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:35] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:35] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:38] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:38] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:40] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:03:40] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:03:40] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 18:03:40] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 18:03:42] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:42] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:42] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:42] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:03:49] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:03:49] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:15] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:15] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:20] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:20] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:30] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:30] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:31] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:31] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:32] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:32] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:32] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:32] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:32] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:32] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:32] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:32] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:33] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:33] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:33] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:33] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:34] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:34] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:34] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:34] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:34] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:34] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:35] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:35] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:35] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:35] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:04:40] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A1&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:04:40] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=A1&status=P HTTP/1.1" 200 887
+[08/Feb/2026 18:06:43] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[08/Feb/2026 18:06:43] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[08/Feb/2026 18:34:09] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:34:09] "OPTIONS /api/tests/full-test/receptive/5 HTTP/1.1" 200 0
+[08/Feb/2026 18:34:09] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 18:34:09] "GET /api/tests/full-test/receptive/5 HTTP/1.1" 200 13795
+[08/Feb/2026 19:28:19] "OPTIONS /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 200 0
+[08/Feb/2026 19:28:19] "OPTIONS /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:19] "GET /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:19] "GET /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 401 172
+[08/Feb/2026 19:28:24] "OPTIONS /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 200 0
+[08/Feb/2026 19:28:24] "OPTIONS /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:24] "GET /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:24] "GET /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 401 172
+[08/Feb/2026 19:28:29] "OPTIONS /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=-created_at HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:29] "GET /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=-created_at HTTP/1.1" 401 172
+[08/Feb/2026 19:28:33] "OPTIONS /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=created_at HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:33] "GET /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=created_at HTTP/1.1" 401 172
+[08/Feb/2026 19:28:36] "OPTIONS /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=created_at&skill=S HTTP/1.1" 200 0
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:36] "GET /api/tests/overview?page=1&page_size=10&mine=true&status=I&ordering=created_at&skill=S HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:56] "GET /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:56] "GET /api/tests/overview?page=1&page_size=10&mine=false&status=I&ordering=-created_at HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:56] "GET /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 401 172
+Unauthorized: /api/tests/overview
+[08/Feb/2026 19:28:56] "GET /api/tests/overview?page=1&page_size=9&mine=true&ordering=-created_at HTTP/1.1" 401 172
+[08/Feb/2026 19:29:51] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 19:29:51] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[08/Feb/2026 19:55:37] "OPTIONS /api/tests/full-test/receptive/1 HTTP/1.1" 200 0
+[08/Feb/2026 19:55:37] "GET /api/tests/full-test/receptive/1 HTTP/1.1" 200 8022
+[09/Feb/2026 12:41:28] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[09/Feb/2026 12:41:28] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[09/Feb/2026 12:41:28] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[09/Feb/2026 12:41:28] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[09/Feb/2026 12:43:52] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[09/Feb/2026 12:43:53] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[09/Feb/2026 16:38:33] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:38:34] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:39:19] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:39:20] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:39:50] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:39:51] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:31] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:31] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:55] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:56] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:57] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:58] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:58] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+[09/Feb/2026 16:41:58] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:58] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:58] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:58] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:58] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+[09/Feb/2026 16:41:58] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:59] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:59] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+[09/Feb/2026 16:41:59] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:59] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:41:59] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:41:59] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:42:00] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:42:04] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+[09/Feb/2026 16:42:04] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:42:05] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:42:05] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:42:06] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:42:07] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:43:01] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+[09/Feb/2026 16:43:01] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:43:01] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:43:01] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:43:15] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:43:15] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:43:22] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:43:23] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:44:06] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:44:06] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:44:27] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:44:27] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+[09/Feb/2026 16:44:36] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:44:37] "POST /api/accounts/auth/google/login HTTP/1.1" 400 45
+/app/accounts/views/authentication.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 09, 2026 - 16:45:49
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+/app/accounts/views/authentication.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 09, 2026 - 16:46:23
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+/app/accounts/views/authentication.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 09, 2026 - 16:46:46
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[09/Feb/2026 16:49:02] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:49:03] "POST /api/accounts/auth/google/login HTTP/1.1" 400 71
+[09/Feb/2026 16:49:06] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:49:06] "POST /api/accounts/auth/google/login HTTP/1.1" 400 37
+[09/Feb/2026 16:52:48] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:52:49] "POST /api/accounts/auth/google/login HTTP/1.1" 400 71
+[09/Feb/2026 16:52:56] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:52:56] "POST /api/accounts/auth/google/login HTTP/1.1" 400 37
+[09/Feb/2026 16:56:12] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:56:12] "POST /api/accounts/auth/google/login HTTP/1.1" 400 71
+[09/Feb/2026 16:56:22] "OPTIONS /api/accounts/auth/google/login HTTP/1.1" 200 0
+Bad Request: /api/accounts/auth/google/login
+[09/Feb/2026 16:56:22] "POST /api/accounts/auth/google/login HTTP/1.1" 400 37
+/app/accounts/views/authentication.py changed, reloading.
+Invalid line: ﻿# Django
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 09, 2026 - 16:56:43
+Django version 5.2.7, using settings 'english_app.settings'
+Starting development server at http://0.0.0.0:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+[09/Feb/2026 17:10:53] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[09/Feb/2026 17:10:53] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[10/Feb/2026 17:34:11] "GET /api/docs/ HTTP/1.1" 200 4648
+/app/accounts/views/admin.py: Warning [AdminListUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/admin.py: Warning [AdminRetrieveUpdateDestroyUserAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/password.py: Warning [ChangePasswordAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/student.py: Warning [StudentRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/accounts/views/teacher.py: Warning [TeacherRetrieveUpdateAPIView]: could not resolve authenticator <class 'accounts.authentication.CustomTokenAuthentication'>. There was no OpenApiAuthenticationExtension registered for that class. Try creating one by subclassing it. Ignoring for now.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_test_details". Consider using a type hint or @extend_schema_field. Defaulting to string.
+/app/tests/serializers/test.py: Warning [TestOverviewListCreateView > TestSerializer]: unable to resolve type hint for function "get_created_by". Consider using a type hint or @extend_schema_field. Defaulting to string.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "skill". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Skill309Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "level". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Level2b5Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "role". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Role65eEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "type". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Type2efEnum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "status". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Status9c4Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+Warning: enum naming encountered a non-optimally resolvable collision for fields named "action". The same name has been used for multiple choice sets in multiple components. The collision was resolved with "Action709Enum". add an entry to ENUM_NAME_OVERRIDES to fix the naming.
+[10/Feb/2026 17:34:13] "GET /api/schema/ HTTP/1.1" 200 245145
+[10/Feb/2026 17:39:00] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:39:00] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[10/Feb/2026 17:41:56] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:41:56] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[10/Feb/2026 17:42:51] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:42:51] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[10/Feb/2026 17:43:00] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:43:00] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732
+[10/Feb/2026 17:44:43] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B1&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:44:44] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&level=B1&status=P HTTP/1.1" 200 896
+[10/Feb/2026 17:44:45] "OPTIONS /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 0
+[10/Feb/2026 17:44:45] "GET /api/tests/overview?skill=R&type=R&page=1&ordering=-created_at&status=P HTTP/1.1" 200 1732

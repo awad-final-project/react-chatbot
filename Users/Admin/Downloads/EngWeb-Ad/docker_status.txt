@@ -1,0 +1,29 @@
+CONTAINER ID   IMAGE                                            COMMAND                  CREATED        STATUS                        PORTS                               NAMES
+09edd81a06af   engweb-be-backend                                "/app/entrypoint.sh"     4 days ago     Exited (255) 13 minutes ago   0.0.0.0:8000->8000/tcp              english_app_api
+c0613f9030c6   redis:8.4                                        "docker-entrypoint.s…"   9 days ago     Exited (255) 13 minutes ago   0.0.0.0:6380->6379/tcp              english_app_cache
+836b60938407   postgres:17                                      "docker-entrypoint.s…"   9 days ago     Exited (255) 13 minutes ago   0.0.0.0:5432->5432/tcp              english_app_db
+fc3fe797ddea   timescale/timescaledb:latest-pg15                "docker-entrypoint.s…"   2 weeks ago    Up 13 minutes                 0.0.0.0:5433->5432/tcp              crypto_timescaledb
+e6083d1219d3   mongo-express                                    "/sbin/tini -- /dock…"   2 weeks ago    Up 13 minutes                 0.0.0.0:8081->8081/tcp              crypto-analysis-mongo-express-1
+52ed46e02d5b   redis:7-alpine                                   "docker-entrypoint.s…"   2 weeks ago    Up 13 minutes                 0.0.0.0:6379->6379/tcp              crypto_redis
+913dd148b209   adminer                                          "entrypoint.sh docke…"   2 weeks ago    Up 13 minutes                 0.0.0.0:8082->8080/tcp              crypto-analysis-adminer-1
+e193a9120e64   postgres:15-alpine                               "docker-entrypoint.s…"   2 weeks ago    Up 13 minutes                 0.0.0.0:4040->5432/tcp              crypto_postgres
+66660c24dfc1   mongo:7.0                                        "docker-entrypoint.s…"   2 weeks ago    Up 13 minutes                 0.0.0.0:27017->27017/tcp            crypto_mongo
+8a21a92c3e6e   engweb-be-minio-init                             "/minio.sh"              3 weeks ago    Exited (0) 3 weeks ago                                            engweb-be-minio-init-1
+2929e6b09ae8   minio/minio:RELEASE.2025-09-07T16-13-09Z-cpuv1   "/usr/bin/docker-ent…"   3 weeks ago    Up 13 minutes (healthy)       0.0.0.0:9000-9001->9000-9001/tcp    engweb-be-minio-1
+5d3e132804b9   phpmyadmin/phpmyadmin                            "/docker-entrypoint.…"   8 weeks ago    Exited (255) 7 weeks ago      0.0.0.0:8081->80/tcp                orangehrm-phpmyadmin
+22c1e39a6e62   php:8.3-apache                                   "docker-php-entrypoi…"   8 weeks ago    Exited (255) 4 weeks ago      0.0.0.0:9090->80/tcp                orangehrm-web
+232fe2d2c9d1   mysql:8.0                                        "docker-entrypoint.s…"   8 weeks ago    Exited (255) 4 weeks ago      0.0.0.0:3306->3306/tcp, 33060/tcp   orangehrm-mysql
+f6a2dd73d253   orangehrm                                        "docker-php-entrypoi…"   8 weeks ago    Exited (255) 7 weeks ago      0.0.0.0:8080->80/tcp                orangehrm-app
+c9d4d5c582fe   frontend:latest                                  "/docker-entrypoint.…"   2 months ago   Exited (0) 2 months ago                                           frontend
+07fb6b336298   mongo:6.0                                        "docker-entrypoint.s…"   2 months ago   Exited (0) 2 months ago                                           mail-app-mongo
+693397fa28d2   postgres:latest                                  "docker-entrypoint.s…"   4 months ago   Exited (1) 4 months ago                                           amazing_bohr
+e83d1a1d4a3f   postgres:latest                                  "docker-entrypoint.s…"   4 months ago   Exited (1) 4 months ago                                           musing_lewin
+be5f8160c94d   postgres:latest                                  "docker-entrypoint.s…"   4 months ago   Up 13 minutes                 0.0.0.0:5555->5432/tcp              postgres
+e8f7814c5444   mysql:latest                                     "docker-entrypoint.s…"   4 months ago   Exited (1) 4 months ago                                           hardcore_hamilton
+d8ae4c3009d9   mysql:8.0.36-debian                              "docker-entrypoint.s…"   5 months ago   Created                                                           mysql
+3b0c4a506a6b   identity-service:0.0.1                           "java -jar app.jar"      5 months ago   Exited (1) 5 months ago                                           identity-service
+7f55661fe583   identity-service:0.0.1                           "java -jar app.jar"      5 months ago   Exited (1) 5 months ago                                           tender_dubinsky
+a038868cd13a   mysql:latest                                     "docker-entrypoint.s…"   5 months ago   Exited (1) 5 months ago                                           adoring_wright
+f2259ab4ca5f   sonarqube:lts-community                          "/opt/sonarqube/dock…"   5 months ago   Exited (255) 5 months ago     9000/tcp                            condescending_lederberg
+24c5ca328766   sonarqube:lts-community                          "/opt/sonarqube/dock…"   5 months ago   Exited (255) 5 months ago     0.0.0.0:9000->9000/tcp              sonar-qube
+0d44f166ef0d   mysql:latest                                     "docker-entrypoint.s…"   6 months ago   Exited (255) 5 months ago     0.0.0.0:3306->3306/tcp, 33060/tcp   mysql-latest

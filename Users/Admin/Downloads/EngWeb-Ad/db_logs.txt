@@ -1,0 +1,1316 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-02-02 16:14:27.571 UTC [48] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-02 16:14:27.575 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-02 16:14:27.589 UTC [51] LOG:  database system was shut down at 2026-02-02 16:14:27 UTC
+2026-02-02 16:14:27.601 UTC [48] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down...2026-02-02 16:14:27.928 UTC [48] LOG:  received fast shutdown request
+.2026-02-02 16:14:27.936 UTC [48] LOG:  aborting any active transactions
+2026-02-02 16:14:27.940 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-02-02 16:14:27.940 UTC [49] LOG:  shutting down
+2026-02-02 16:14:27.947 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-02-02 16:14:28.160 UTC [49] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.052 s, sync=0.139 s, total=0.220 s; sync files=301, longest=0.011 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915960, redo lsn=0/1915960
+2026-02-02 16:14:28.173 UTC [48] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-02-02 16:14:28.263 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-02 16:14:28.264 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-02 16:14:28.264 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-02 16:14:28.272 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-02 16:14:28.288 UTC [64] LOG:  database system was shut down at 2026-02-02 16:14:28 UTC
+2026-02-02 16:14:28.298 UTC [1] LOG:  database system is ready to accept connections
+2026-02-02 16:18:56.729 UTC [98] ERROR:  unterminated quoted identifier at or near "" user\;" at character 36
+2026-02-02 16:18:56.729 UTC [98] STATEMENT:  SELECT COUNT(*) as user_count FROM " user\;
+2026-02-02 16:19:28.278 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:19:57.875 UTC [62] LOG:  checkpoint complete: wrote 297 buffers (1.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=29.518 s, sync=0.061 s, total=29.598 s; sync files=202, longest=0.003 s, average=0.001 s; distance=1406 kB, estimate=1406 kB; lsn=0/1A75578, redo lsn=0/1A754E8
+2026-02-02 16:23:59.056 UTC [115] ERROR:  relation "accounts_user" does not exist at character 22
+2026-02-02 16:23:59.056 UTC [115] STATEMENT:  SELECT COUNT(*) FROM accounts_user;
+2026-02-02 16:24:06.438 UTC [116] ERROR:  relation "accounts_teacher" does not exist at character 22
+2026-02-02 16:24:06.438 UTC [116] STATEMENT:  SELECT COUNT(*) FROM accounts_teacher;
+2026-02-02 16:24:15.879 UTC [118] ERROR:  relation "accounts_student" does not exist at character 22
+2026-02-02 16:24:15.879 UTC [118] STATEMENT:  SELECT COUNT(*) FROM accounts_student;
+2026-02-02 16:24:28.949 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:24:29.278 UTC [62] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.302 s, sync=0.006 s, total=0.330 s; sync files=1, longest=0.006 s, average=0.006 s; distance=0 kB, estimate=1266 kB; lsn=0/1A75838, redo lsn=0/1A757A8
+2026-02-02 16:24:37.614 UTC [122] ERROR:  unterminated quoted identifier at or near "" user\;" at character 36
+2026-02-02 16:24:37.614 UTC [122] STATEMENT:  SELECT COUNT(*) as user_count FROM " user\;
+2026-02-02 16:25:17.445 UTC [128] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-02 16:25:17.445 UTC [128] DETAIL:  Key (id)=(1000) already exists.
+2026-02-02 16:25:17.445 UTC [128] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-02 16:25:27.309 UTC [129] ERROR:  unterminated quoted identifier at or near "" user\" at character 55
+2026-02-02 16:25:27.309 UTC [129] STATEMENT:  DELETE FROM student; DELETE FROM teacher; DELETE FROM " user\
+2026-02-02 16:25:39.423 UTC [131] ERROR:  update or delete on table "teacher" violates foreign key constraint "test_created_by_id_9ab4c799_fk_teacher_user_id" on table "test"
+2026-02-02 16:25:39.423 UTC [131] DETAIL:  Key (user_id)=(1015) is still referenced from table "test".
+2026-02-02 16:25:39.423 UTC [131] STATEMENT:  DELETE FROM teacher WHERE user_id >= 1000;
+2026-02-02 16:25:39.430 UTC [131] ERROR:  update or delete on table "user" violates foreign key constraint "teacher_user_id_e6b0eb7c_fk_user_id" on table "teacher"
+2026-02-02 16:25:39.430 UTC [131] DETAIL:  Key (id)=(1015) is still referenced from table "teacher".
+2026-02-02 16:25:39.430 UTC [131] STATEMENT:  DELETE FROM "user" WHERE id >= 1000;
+2026-02-02 16:25:52.015 UTC [133] ERROR:  update or delete on table "test" violates foreign key constraint "receptive_test_test_id_9b08a407_fk_test_id" on table "receptive_test"
+2026-02-02 16:25:52.015 UTC [133] DETAIL:  Key (id)=(1) is still referenced from table "receptive_test".
+2026-02-02 16:25:52.015 UTC [133] STATEMENT:  DELETE FROM test WHERE created_by_id IN (SELECT user_id FROM teacher WHERE user_id >= 1000);
+2026-02-02 16:25:52.016 UTC [133] ERROR:  update or delete on table "teacher" violates foreign key constraint "test_created_by_id_9ab4c799_fk_teacher_user_id" on table "test"
+2026-02-02 16:25:52.016 UTC [133] DETAIL:  Key (user_id)=(1015) is still referenced from table "test".
+2026-02-02 16:25:52.016 UTC [133] STATEMENT:  DELETE FROM teacher WHERE user_id >= 1000;
+2026-02-02 16:25:52.022 UTC [133] ERROR:  update or delete on table "user" violates foreign key constraint "teacher_user_id_e6b0eb7c_fk_user_id" on table "teacher"
+2026-02-02 16:25:52.022 UTC [133] DETAIL:  Key (id)=(1015) is still referenced from table "teacher".
+2026-02-02 16:25:52.022 UTC [133] STATEMENT:  DELETE FROM "user" WHERE id >= 1000;
+2026-02-02 16:27:49.386 UTC [151] ERROR:  column "id" does not exist at character 8
+2026-02-02 16:27:49.386 UTC [151] STATEMENT:  SELECT id, username, email, role FROM user ORDER BY id LIMIT 10;
+2026-02-02 16:27:55.451 UTC [152] ERROR:  column "id" does not exist at character 12
+2026-02-02 16:27:55.451 UTC [152] STATEMENT:  SELECT MAX(id) as max_user_id FROM user;
+2026-02-02 16:28:16.220 UTC [155] ERROR:  unterminated quoted identifier at or near "" user\;" at character 22
+2026-02-02 16:28:16.220 UTC [155] STATEMENT:  SELECT COUNT(*) FROM " user\;
+2026-02-02 16:28:23.718 UTC [156] ERROR:  unterminated quoted identifier at or near "" user\" at character 35
+2026-02-02 16:28:23.718 UTC [156] STATEMENT:  SELECT username, email, role FROM " user\
+2026-02-02 16:28:52.964 UTC [160] ERROR:  unterminated quoted identifier at or near "" user\" at character 47
+2026-02-02 16:28:52.964 UTC [160] STATEMENT:  SELECT 'Total Users: ' || COUNT(*)::text FROM " user\
+2026-02-02 16:29:28.347 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:29:33.906 UTC [62] LOG:  checkpoint complete: wrote 56 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.522 s, sync=0.021 s, total=5.560 s; sync files=43, longest=0.004 s, average=0.001 s; distance=113 kB, estimate=1150 kB; lsn=0/1A91C98, redo lsn=0/1A91C08
+2026-02-02 16:34:28.965 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:34:32.925 UTC [62] LOG:  checkpoint complete: wrote 40 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.919 s, sync=0.024 s, total=3.961 s; sync files=36, longest=0.008 s, average=0.001 s; distance=105 kB, estimate=1046 kB; lsn=0/1AAC478, redo lsn=0/1AAC3E8
+2026-02-02 16:39:28.990 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:39:30.225 UTC [62] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.208 s, sync=0.013 s, total=1.236 s; sync files=13, longest=0.005 s, average=0.001 s; distance=10 kB, estimate=942 kB; lsn=0/1AAEE98, redo lsn=0/1AAEE40
+2026-02-02 16:44:28.230 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:44:30.478 UTC [62] LOG:  checkpoint complete: wrote 23 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.214 s, sync=0.021 s, total=2.249 s; sync files=23, longest=0.007 s, average=0.001 s; distance=50 kB, estimate=853 kB; lsn=0/1ABB830, redo lsn=0/1ABB7D8
+2026-02-02 16:49:00.416 UTC [249] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-02 16:49:00.416 UTC [249] DETAIL:  Key (id)=(1000) already exists.
+2026-02-02 16:49:00.416 UTC [249] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-02 16:49:00.475 UTC [250] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-02 16:49:00.475 UTC [250] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-02 16:49:00.475 UTC [250] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-02 16:49:00.529 UTC [251] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-02 16:49:00.529 UTC [251] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-02 16:49:00.529 UTC [251] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-02 16:49:00.608 UTC [252] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-02 16:49:00.608 UTC [252] DETAIL:  Key (id)=(1) already exists.
+2026-02-02 16:49:00.608 UTC [252] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-02 16:49:00.608 UTC [252] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-02 16:49:00.608 UTC [252] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-02 16:49:00.608 UTC [252] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-02 16:49:00.609 UTC [252] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-02 16:49:00.609 UTC [252] DETAIL:  Key (id)=(1) already exists.
+2026-02-02 16:49:00.609 UTC [252] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-02 16:49:00.610 UTC [252] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-02 16:49:00.610 UTC [252] DETAIL:  Key (id)=(1) already exists.
+2026-02-02 16:49:00.610 UTC [252] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-02 16:49:00.612 UTC [252] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-02 16:49:00.612 UTC [252] DETAIL:  Key (id)=(1) already exists.
+2026-02-02 16:49:00.612 UTC [252] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-02 16:49:00.672 UTC [253] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-02 16:49:00.672 UTC [253] DETAIL:  Key (id)=(2) already exists.
+2026-02-02 16:49:00.672 UTC [253] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-02 16:49:00.674 UTC [253] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-02 16:49:00.674 UTC [253] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-02 16:49:00.674 UTC [253] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-02 16:49:00.825 UTC [255] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-02 16:49:00.825 UTC [255] DETAIL:  Key (id)=(3) already exists.
+2026-02-02 16:49:00.825 UTC [255] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-02 16:49:00.826 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-02 16:49:00.826 UTC [255] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-02 16:49:00.826 UTC [255] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-02 16:49:00.827 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-02 16:49:00.827 UTC [255] DETAIL:  Key (id)=(3) already exists.
+2026-02-02 16:49:00.827 UTC [255] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-02 16:49:00.828 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-02 16:49:00.828 UTC [255] DETAIL:  Key (id)=(3) already exists.
+2026-02-02 16:49:00.828 UTC [255] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-02 16:49:00.834 UTC [255] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-02 16:49:00.834 UTC [255] DETAIL:  Key (id)=(4) already exists.
+2026-02-02 16:49:00.834 UTC [255] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-02 16:49:00.835 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-02 16:49:00.835 UTC [255] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-02 16:49:00.835 UTC [255] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-02 16:49:00.836 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-02 16:49:00.836 UTC [255] DETAIL:  Key (id)=(4) already exists.
+2026-02-02 16:49:00.836 UTC [255] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-02 16:49:00.837 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-02 16:49:00.837 UTC [255] DETAIL:  Key (id)=(8) already exists.
+2026-02-02 16:49:00.837 UTC [255] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-02 16:49:00.842 UTC [255] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-02 16:49:00.842 UTC [255] DETAIL:  Key (id)=(5) already exists.
+2026-02-02 16:49:00.842 UTC [255] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-02 16:49:00.842 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-02 16:49:00.842 UTC [255] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-02 16:49:00.842 UTC [255] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-02 16:49:00.843 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-02 16:49:00.843 UTC [255] DETAIL:  Key (id)=(5) already exists.
+2026-02-02 16:49:00.843 UTC [255] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-02 16:49:00.845 UTC [255] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-02 16:49:00.845 UTC [255] DETAIL:  Key (id)=(13) already exists.
+2026-02-02 16:49:00.845 UTC [255] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-02 16:49:28.511 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:49:31.371 UTC [62] LOG:  checkpoint complete: wrote 29 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.820 s, sync=0.021 s, total=2.861 s; sync files=27, longest=0.007 s, average=0.001 s; distance=52 kB, estimate=773 kB; lsn=0/1AC8C08, redo lsn=0/1AC8BB0
+2026-02-02 16:54:28.450 UTC [62] LOG:  checkpoint starting: time
+2026-02-02 16:54:28.981 UTC [62] LOG:  checkpoint complete: wrote 6 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.507 s, sync=0.009 s, total=0.531 s; sync files=6, longest=0.005 s, average=0.002 s; distance=5 kB, estimate=696 kB; lsn=0/1ACA1C8, redo lsn=0/1ACA170
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-02-04 12:17:45.947 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-04 12:17:45.967 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-04 12:17:45.967 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-04 12:17:45.977 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-04 12:17:45.986 UTC [30] LOG:  database system was interrupted; last known up at 2026-02-02 16:54:28 UTC
+2026-02-04 12:17:46.414 UTC [30] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-02-04 12:17:46.421 UTC [30] LOG:  redo starts at 0/1ACA170
+2026-02-04 12:17:46.421 UTC [30] LOG:  invalid record length at 0/1ACA278: expected at least 24, got 0
+2026-02-04 12:17:46.421 UTC [30] LOG:  redo done at 0/1ACA240 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-02-04 12:17:46.433 UTC [28] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-02-04 12:17:46.456 UTC [28] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.003 s, total=0.026 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1ACA278, redo lsn=0/1ACA278
+2026-02-04 12:17:46.461 UTC [1] LOG:  database system is ready to accept connections
+2026-02-04 12:17:59.199 UTC [38] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-04 12:17:59.199 UTC [38] DETAIL:  Key (id)=(1000) already exists.
+2026-02-04 12:17:59.199 UTC [38] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-04 12:17:59.266 UTC [39] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-04 12:17:59.266 UTC [39] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-04 12:17:59.266 UTC [39] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-04 12:17:59.321 UTC [40] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-04 12:17:59.321 UTC [40] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-04 12:17:59.321 UTC [40] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-04 12:17:59.397 UTC [41] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-04 12:17:59.397 UTC [41] DETAIL:  Key (id)=(1) already exists.
+2026-02-04 12:17:59.397 UTC [41] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-04 12:17:59.400 UTC [41] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-04 12:17:59.400 UTC [41] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-04 12:17:59.400 UTC [41] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-04 12:17:59.402 UTC [41] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-04 12:17:59.402 UTC [41] DETAIL:  Key (id)=(1) already exists.
+2026-02-04 12:17:59.402 UTC [41] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-04 12:17:59.404 UTC [41] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-04 12:17:59.404 UTC [41] DETAIL:  Key (id)=(1) already exists.
+2026-02-04 12:17:59.404 UTC [41] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-04 12:17:59.407 UTC [41] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-04 12:17:59.407 UTC [41] DETAIL:  Key (id)=(1) already exists.
+2026-02-04 12:17:59.407 UTC [41] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-04 12:17:59.476 UTC [42] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-04 12:17:59.476 UTC [42] DETAIL:  Key (id)=(2) already exists.
+2026-02-04 12:17:59.476 UTC [42] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-04 12:17:59.480 UTC [42] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-04 12:17:59.480 UTC [42] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-04 12:17:59.480 UTC [42] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-04 12:17:59.674 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-04 12:17:59.674 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-04 12:17:59.674 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-04 12:17:59.675 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-04 12:17:59.675 UTC [44] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-04 12:17:59.675 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-04 12:17:59.676 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-04 12:17:59.676 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-04 12:17:59.676 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-04 12:17:59.677 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-04 12:17:59.677 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-04 12:17:59.677 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-04 12:17:59.682 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-04 12:17:59.682 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-04 12:17:59.682 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-04 12:17:59.683 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-04 12:17:59.683 UTC [44] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-04 12:17:59.683 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-04 12:17:59.684 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-04 12:17:59.684 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-04 12:17:59.684 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-04 12:17:59.686 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-04 12:17:59.686 UTC [44] DETAIL:  Key (id)=(8) already exists.
+2026-02-04 12:17:59.686 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-04 12:17:59.689 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-04 12:17:59.689 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-04 12:17:59.689 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-04 12:17:59.690 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-04 12:17:59.690 UTC [44] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-04 12:17:59.690 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-04 12:17:59.691 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-04 12:17:59.691 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-04 12:17:59.691 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-04 12:17:59.693 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-04 12:17:59.693 UTC [44] DETAIL:  Key (id)=(13) already exists.
+2026-02-04 12:17:59.693 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-04 12:22:46.439 UTC [28] LOG:  checkpoint starting: time
+2026-02-04 12:22:48.501 UTC [28] LOG:  checkpoint complete: wrote 21 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.025 s, sync=0.014 s, total=2.062 s; sync files=20, longest=0.006 s, average=0.001 s; distance=53 kB, estimate=53 kB; lsn=0/1AD78E0, redo lsn=0/1AD7888
+2026-02-04 12:27:46.488 UTC [28] LOG:  checkpoint starting: time
+2026-02-04 12:27:47.014 UTC [28] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.502 s, sync=0.008 s, total=0.527 s; sync files=4, longest=0.007 s, average=0.002 s; distance=8 kB, estimate=48 kB; lsn=0/1AD9988, redo lsn=0/1AD9930
+2026-02-04 15:26:48.829 UTC [248] FATAL:  role "postgres" does not exist
+2026-02-04 15:32:47.836 UTC [28] LOG:  checkpoint starting: time
+2026-02-04 15:32:50.006 UTC [28] LOG:  checkpoint complete: wrote 22 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.130 s, sync=0.014 s, total=2.170 s; sync files=19, longest=0.004 s, average=0.001 s; distance=68 kB, estimate=68 kB; lsn=0/1AEAC18, redo lsn=0/1AEABC0
+2026-02-04 15:37:47.087 UTC [28] LOG:  checkpoint starting: time
+2026-02-04 15:37:47.520 UTC [28] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.402 s, sync=0.009 s, total=0.433 s; sync files=3, longest=0.008 s, average=0.003 s; distance=5 kB, estimate=62 kB; lsn=0/1AEC3D0, redo lsn=0/1AEC378
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-02-05 14:14:25.966 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-05 14:14:25.997 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-05 14:14:25.997 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-05 14:14:26.008 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-05 14:14:26.018 UTC [29] LOG:  database system was interrupted; last known up at 2026-02-04 15:37:47 UTC
+2026-02-05 14:14:26.503 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-02-05 14:14:26.508 UTC [29] LOG:  redo starts at 0/1AEC378
+2026-02-05 14:14:26.508 UTC [29] LOG:  invalid record length at 0/1AEC480: expected at least 24, got 0
+2026-02-05 14:14:26.508 UTC [29] LOG:  redo done at 0/1AEC448 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-02-05 14:14:26.517 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-02-05 14:14:26.545 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.003 s, total=0.032 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1AEC480, redo lsn=0/1AEC480
+2026-02-05 14:14:26.552 UTC [1] LOG:  database system is ready to accept connections
+2026-02-05 14:14:35.484 UTC [37] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-05 14:14:35.484 UTC [37] DETAIL:  Key (id)=(1000) already exists.
+2026-02-05 14:14:35.484 UTC [37] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-05 14:14:35.543 UTC [38] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-05 14:14:35.543 UTC [38] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-05 14:14:35.543 UTC [38] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-05 14:14:35.598 UTC [39] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-05 14:14:35.598 UTC [39] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-05 14:14:35.598 UTC [39] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-05 14:14:35.648 UTC [40] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-05 14:14:35.648 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-05 14:14:35.648 UTC [40] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-05 14:14:35.649 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-05 14:14:35.649 UTC [40] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-05 14:14:35.649 UTC [40] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-05 14:14:35.652 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-05 14:14:35.652 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-05 14:14:35.652 UTC [40] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-05 14:14:35.655 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-05 14:14:35.655 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-05 14:14:35.655 UTC [40] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-05 14:14:35.659 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-05 14:14:35.659 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-05 14:14:35.659 UTC [40] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-05 14:14:35.711 UTC [41] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-05 14:14:35.711 UTC [41] DETAIL:  Key (id)=(2) already exists.
+2026-02-05 14:14:35.711 UTC [41] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-05 14:14:35.714 UTC [41] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-05 14:14:35.714 UTC [41] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-05 14:14:35.714 UTC [41] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-05 14:14:36.024 UTC [44] ERROR:  insert or update on table "receptive_answer" violates foreign key constraint "receptive_answer_receptive_question_i_04d3b6f6_fk_receptive"
+2026-02-05 14:14:36.024 UTC [44] DETAIL:  Key (receptive_question_id)=(2) is not present in table "receptive_question".
+2026-02-05 14:14:36.024 UTC [44] STATEMENT:  INSERT INTO receptive_answer (receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 'C', 'She loved to watch TV', false, '{}'::jsonb),
+	(1, 'D', 'She loved to cook', false, '{}'::jsonb),
+	(2, 'B', 'It was very expensive', false, '{}'::jsonb),
+	(2, 'C', 'It was written in French', false, '{}'::jsonb),
+	(2, 'D', 'It was a gift from her friend', false, '{}'::jsonb);
+2026-02-05 14:14:36.025 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-05 14:14:36.025 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-05 14:14:36.025 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-05 14:14:36.026 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-05 14:14:36.026 UTC [44] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-05 14:14:36.026 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-05 14:14:36.027 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-05 14:14:36.027 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-05 14:14:36.027 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-05 14:14:36.028 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-05 14:14:36.028 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-05 14:14:36.028 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-05 14:14:36.032 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-05 14:14:36.032 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-05 14:14:36.032 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-05 14:14:36.032 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-05 14:14:36.032 UTC [44] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-05 14:14:36.032 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-05 14:14:36.033 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-05 14:14:36.033 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-05 14:14:36.033 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-05 14:14:36.034 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-05 14:14:36.034 UTC [44] DETAIL:  Key (id)=(8) already exists.
+2026-02-05 14:14:36.034 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-05 14:14:36.037 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-05 14:14:36.037 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-05 14:14:36.037 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-05 14:14:36.038 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-05 14:14:36.038 UTC [44] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-05 14:14:36.038 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-05 14:14:36.039 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-05 14:14:36.039 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-05 14:14:36.039 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-05 14:14:36.040 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-05 14:14:36.040 UTC [44] DETAIL:  Key (id)=(13) already exists.
+2026-02-05 14:14:36.040 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-05 14:19:26.688 UTC [27] LOG:  checkpoint starting: time
+2026-02-05 14:19:29.134 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.413 s, sync=0.018 s, total=2.446 s; sync files=22, longest=0.006 s, average=0.001 s; distance=94 kB, estimate=94 kB; lsn=0/1B03F28, redo lsn=0/1B03ED0
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-02-06 12:44:52.256 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-06 12:44:52.257 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-06 12:44:52.257 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-06 12:44:52.268 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-06 12:44:52.278 UTC [29] LOG:  database system was interrupted; last known up at 2026-02-05 14:19:29 UTC
+2026-02-06 12:44:52.820 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-02-06 12:44:52.826 UTC [29] LOG:  redo starts at 0/1B03ED0
+2026-02-06 12:44:52.826 UTC [29] LOG:  invalid record length at 0/1B03FD8: expected at least 24, got 0
+2026-02-06 12:44:52.826 UTC [29] LOG:  redo done at 0/1B03FA0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-02-06 12:44:52.840 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-02-06 12:44:52.871 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.005 s, total=0.035 s; sync files=2, longest=0.003 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/1B03FD8, redo lsn=0/1B03FD8
+2026-02-06 12:44:52.876 UTC [1] LOG:  database system is ready to accept connections
+2026-02-06 12:45:05.859 UTC [37] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-06 12:45:05.859 UTC [37] DETAIL:  Key (id)=(1000) already exists.
+2026-02-06 12:45:05.859 UTC [37] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-06 12:45:05.935 UTC [38] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-06 12:45:05.935 UTC [38] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-06 12:45:05.935 UTC [38] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-06 12:45:06.012 UTC [39] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-06 12:45:06.012 UTC [39] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-06 12:45:06.012 UTC [39] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-06 12:45:06.094 UTC [40] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-06 12:45:06.094 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-06 12:45:06.094 UTC [40] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-06 12:45:06.097 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-06 12:45:06.097 UTC [40] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-06 12:45:06.097 UTC [40] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-06 12:45:06.100 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-06 12:45:06.100 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-06 12:45:06.100 UTC [40] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-06 12:45:06.102 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-06 12:45:06.102 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-06 12:45:06.102 UTC [40] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-06 12:45:06.107 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-06 12:45:06.107 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-06 12:45:06.107 UTC [40] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-06 12:45:06.180 UTC [41] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-06 12:45:06.180 UTC [41] DETAIL:  Key (id)=(2) already exists.
+2026-02-06 12:45:06.180 UTC [41] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-06 12:45:06.183 UTC [41] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-06 12:45:06.183 UTC [41] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-06 12:45:06.183 UTC [41] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-06 12:45:06.514 UTC [44] ERROR:  insert or update on table "receptive_answer" violates foreign key constraint "receptive_answer_receptive_question_i_04d3b6f6_fk_receptive"
+2026-02-06 12:45:06.514 UTC [44] DETAIL:  Key (receptive_question_id)=(2) is not present in table "receptive_question".
+2026-02-06 12:45:06.514 UTC [44] STATEMENT:  INSERT INTO receptive_answer (receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 'C', 'She loved to watch TV', false, '{}'::jsonb),
+	(1, 'D', 'She loved to cook', false, '{}'::jsonb),
+	(2, 'B', 'It was very expensive', false, '{}'::jsonb),
+	(2, 'C', 'It was written in French', false, '{}'::jsonb),
+	(2, 'D', 'It was a gift from her friend', false, '{}'::jsonb);
+2026-02-06 12:45:06.515 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-06 12:45:06.515 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-06 12:45:06.515 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-06 12:45:06.516 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-06 12:45:06.516 UTC [44] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-06 12:45:06.516 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-06 12:45:06.517 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-06 12:45:06.517 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-06 12:45:06.517 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-06 12:45:06.518 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-06 12:45:06.518 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-06 12:45:06.518 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-06 12:45:06.523 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-06 12:45:06.523 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-06 12:45:06.523 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-06 12:45:06.523 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-06 12:45:06.523 UTC [44] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-06 12:45:06.523 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-06 12:45:06.524 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-06 12:45:06.524 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-06 12:45:06.524 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-06 12:45:06.524 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-06 12:45:06.524 UTC [44] DETAIL:  Key (id)=(8) already exists.
+2026-02-06 12:45:06.524 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-06 12:45:06.528 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-06 12:45:06.528 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-06 12:45:06.528 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-06 12:45:06.528 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-06 12:45:06.528 UTC [44] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-06 12:45:06.528 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-06 12:45:06.529 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-06 12:45:06.529 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-06 12:45:06.529 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-06 12:45:06.530 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-06 12:45:06.530 UTC [44] DETAIL:  Key (id)=(13) already exists.
+2026-02-06 12:45:06.530 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-06 12:49:52.945 UTC [27] LOG:  checkpoint starting: time
+2026-02-06 12:49:55.194 UTC [27] LOG:  checkpoint complete: wrote 23 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.211 s, sync=0.019 s, total=2.250 s; sync files=20, longest=0.005 s, average=0.001 s; distance=91 kB, estimate=91 kB; lsn=0/1B1ACC0, redo lsn=0/1B1AC30
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-02-07 06:56:22.124 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-07 06:56:22.125 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-07 06:56:22.125 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-07 06:56:22.132 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-07 06:56:22.156 UTC [29] LOG:  database system was interrupted; last known up at 2026-02-06 12:49:55 UTC
+2026-02-07 06:56:22.620 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-02-07 06:56:22.626 UTC [29] LOG:  redo starts at 0/1B1AC30
+2026-02-07 06:56:22.626 UTC [29] LOG:  invalid record length at 0/1B1AD70: expected at least 24, got 0
+2026-02-07 06:56:22.626 UTC [29] LOG:  redo done at 0/1B1AD38 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-02-07 06:56:22.636 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-02-07 06:56:22.663 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.003 s, total=0.031 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1B1AD70, redo lsn=0/1B1AD70
+2026-02-07 06:56:22.672 UTC [1] LOG:  database system is ready to accept connections
+2026-02-07 06:56:31.909 UTC [37] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-07 06:56:31.909 UTC [37] DETAIL:  Key (id)=(1000) already exists.
+2026-02-07 06:56:31.909 UTC [37] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-07 06:56:31.978 UTC [38] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-07 06:56:31.978 UTC [38] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-07 06:56:31.978 UTC [38] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-07 06:56:32.043 UTC [39] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-07 06:56:32.043 UTC [39] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-07 06:56:32.043 UTC [39] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-07 06:56:32.113 UTC [40] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-07 06:56:32.113 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-07 06:56:32.113 UTC [40] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-07 06:56:32.116 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-07 06:56:32.116 UTC [40] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-07 06:56:32.116 UTC [40] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-07 06:56:32.118 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-07 06:56:32.118 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-07 06:56:32.118 UTC [40] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-07 06:56:32.121 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-07 06:56:32.121 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-07 06:56:32.121 UTC [40] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-07 06:56:32.125 UTC [40] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-07 06:56:32.125 UTC [40] DETAIL:  Key (id)=(1) already exists.
+2026-02-07 06:56:32.125 UTC [40] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-07 06:56:32.194 UTC [41] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-07 06:56:32.194 UTC [41] DETAIL:  Key (id)=(2) already exists.
+2026-02-07 06:56:32.194 UTC [41] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-07 06:56:32.198 UTC [41] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-07 06:56:32.198 UTC [41] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-07 06:56:32.198 UTC [41] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-07 06:56:32.531 UTC [44] ERROR:  insert or update on table "receptive_answer" violates foreign key constraint "receptive_answer_receptive_question_i_04d3b6f6_fk_receptive"
+2026-02-07 06:56:32.531 UTC [44] DETAIL:  Key (receptive_question_id)=(2) is not present in table "receptive_question".
+2026-02-07 06:56:32.531 UTC [44] STATEMENT:  INSERT INTO receptive_answer (receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 'C', 'She loved to watch TV', false, '{}'::jsonb),
+	(1, 'D', 'She loved to cook', false, '{}'::jsonb),
+	(2, 'B', 'It was very expensive', false, '{}'::jsonb),
+	(2, 'C', 'It was written in French', false, '{}'::jsonb),
+	(2, 'D', 'It was a gift from her friend', false, '{}'::jsonb);
+2026-02-07 06:56:32.532 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-07 06:56:32.532 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-07 06:56:32.532 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-07 06:56:32.533 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-07 06:56:32.533 UTC [44] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-07 06:56:32.533 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-07 06:56:32.534 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-07 06:56:32.534 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-07 06:56:32.534 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-07 06:56:32.535 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-07 06:56:32.535 UTC [44] DETAIL:  Key (id)=(3) already exists.
+2026-02-07 06:56:32.535 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-07 06:56:32.539 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-07 06:56:32.539 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-07 06:56:32.539 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-07 06:56:32.540 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-07 06:56:32.540 UTC [44] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-07 06:56:32.540 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-07 06:56:32.541 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-07 06:56:32.541 UTC [44] DETAIL:  Key (id)=(4) already exists.
+2026-02-07 06:56:32.541 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-07 06:56:32.542 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-07 06:56:32.542 UTC [44] DETAIL:  Key (id)=(8) already exists.
+2026-02-07 06:56:32.542 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-07 06:56:32.545 UTC [44] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-07 06:56:32.545 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-07 06:56:32.545 UTC [44] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-07 06:56:32.545 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-07 06:56:32.545 UTC [44] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-07 06:56:32.545 UTC [44] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-07 06:56:32.546 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-07 06:56:32.546 UTC [44] DETAIL:  Key (id)=(5) already exists.
+2026-02-07 06:56:32.546 UTC [44] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-07 06:56:32.547 UTC [44] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-07 06:56:32.547 UTC [44] DETAIL:  Key (id)=(13) already exists.
+2026-02-07 06:56:32.547 UTC [44] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-07 07:01:22.649 UTC [27] LOG:  checkpoint starting: time
+2026-02-07 07:01:24.923 UTC [27] LOG:  checkpoint complete: wrote 23 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.233 s, sync=0.017 s, total=2.275 s; sync files=20, longest=0.005 s, average=0.001 s; distance=98 kB, estimate=98 kB; lsn=0/1B33778, redo lsn=0/1B33720
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-02-08 02:17:41.633 UTC [1] LOG:  starting PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-02-08 02:17:41.700 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-02-08 02:17:41.701 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-02-08 02:17:41.773 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-02-08 02:17:41.814 UTC [31] LOG:  database system was interrupted; last known up at 2026-02-07 07:01:24 UTC
+2026-02-08 02:17:42.984 UTC [31] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-02-08 02:17:42.993 UTC [31] LOG:  redo starts at 0/1B33720
+2026-02-08 02:17:42.993 UTC [31] LOG:  invalid record length at 0/1B33828: expected at least 24, got 0
+2026-02-08 02:17:42.993 UTC [31] LOG:  redo done at 0/1B337F0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-02-08 02:17:43.005 UTC [29] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-02-08 02:17:43.042 UTC [29] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.004 s, total=0.041 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1B33828, redo lsn=0/1B33828
+2026-02-08 02:17:43.052 UTC [1] LOG:  database system is ready to accept connections
+2026-02-08 02:18:00.677 UTC [39] ERROR:  duplicate key value violates unique constraint "user_pkey"
+2026-02-08 02:18:00.677 UTC [39] DETAIL:  Key (id)=(1000) already exists.
+2026-02-08 02:18:00.677 UTC [39] STATEMENT:  INSERT INTO "user" (id, password, last_login, username, is_active, date_joined, email, full_name, date_of_birth, avatar, status, role, updated_at, file_storage_uuid) VALUES
+	(1000, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin1', True, '2024-01-01 10:00:00+00', 'admin1@example.com', 'Admin One', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-01 10:00:00+00', '550e8400-e29b-41d4-a716-446655440001'),
+	(1001, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin2', True, '2024-01-02 10:00:00+00', 'admin2@example.com', 'Admin Two', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-02 10:00:00+00', '550e8400-e29b-41d4-a716-446655440002'),
+	(1002, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin3', True, '2024-01-03 10:00:00+00', 'admin3@example.com', 'Admin Three', NULL, 'avatars/default-avatar.jpg', 'V', 'A', '2024-01-03 10:00:00+00', '550e8400-e29b-41d4-a716-446655440003'),
+	(1003, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin4', True, '2024-01-04 10:00:00+00', 'admin4@example.com', 'Admin Four', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-04 10:00:00+00', '550e8400-e29b-41d4-a716-446655440004'),
+	(1004, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin5', True, '2024-01-05 10:00:00+00', 'admin5@example.com', 'Admin Five', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-05 10:00:00+00', '550e8400-e29b-41d4-a716-446655440005'),
+	(1005, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'admin6', True, '2024-01-06 10:00:00+00', 'admin6@example.com', 'Admin Six', NULL, 'avatars/default-avatar.jpg', 'D', 'A', '2024-01-06 10:00:00+00', '550e8400-e29b-41d4-a716-446655440006'),
+	(1006, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student1', True, '2024-01-07 10:00:00+00', 'student1@example.com', 'Student One', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-07 10:00:00+00', '550e8400-e29b-41d4-a716-446655440007'),
+	(1007, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student2', True, '2024-01-08 10:00:00+00', 'student2@example.com', 'Student Two', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-08 10:00:00+00', '550e8400-e29b-41d4-a716-446655440008'),
+	(1008, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student3', True, '2024-01-09 10:00:00+00', 'student3@example.com', 'Student Three', NULL, 'avatars/default-avatar.jpg', 'P', 'S', '2024-01-09 10:00:00+00', '550e8400-e29b-41d4-a716-446655440009'),
+	(1009, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student4', True, '2024-01-10 10:00:00+00', 'student4@example.com', 'Student Four', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-10 10:00:00+00', '550e8400-e29b-41d4-a716-446655440010'),
+	(1010, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student5', True, '2024-01-11 10:00:00+00', 'student5@example.com', 'Student Five', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-11 10:00:00+00', '550e8400-e29b-41d4-a716-446655440011'),
+	(1011, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student6', True, '2024-01-12 10:00:00+00', 'student6@example.com', 'Student Six', NULL, 'avatars/default-avatar.jpg', 'V', 'S', '2024-01-12 10:00:00+00', '550e8400-e29b-41d4-a716-446655440012'),
+	(1012, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student7', True, '2024-01-13 10:00:00+00', 'student7@example.com', 'Student Seven', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-13 10:00:00+00', '550e8400-e29b-41d4-a716-446655440013'),
+	(1013, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student8', True, '2024-01-14 10:00:00+00', 'student8@example.com', 'Student Eight', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-14 10:00:00+00', '550e8400-e29b-41d4-a716-446655440014'),
+	(1014, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'student9', True, '2024-01-15 10:00:00+00', 'student9@example.com', 'Student Nine', NULL, 'avatars/default-avatar.jpg', 'D', 'S', '2024-01-15 10:00:00+00', '550e8400-e29b-41d4-a716-446655440015'),
+	(1015, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher1', True, '2024-01-16 10:00:00+00', 'teacher1@example.com', 'Teacher One', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-16 10:00:00+00', '550e8400-e29b-41d4-a716-446655440016'),
+	(1016, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher2', True, '2024-01-17 10:00:00+00', 'teacher2@example.com', 'Teacher Two', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-17 10:00:00+00', '550e8400-e29b-41d4-a716-446655440017'),
+	(1017, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher3', True, '2024-01-18 10:00:00+00', 'teacher3@example.com', 'Teacher Three', NULL, 'avatars/default-avatar.jpg', 'P', 'T', '2024-01-18 10:00:00+00', '550e8400-e29b-41d4-a716-446655440018'),
+	(1018, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher4', True, '2024-01-19 10:00:00+00', 'teacher4@example.com', 'Teacher Four', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-19 10:00:00+00', '550e8400-e29b-41d4-a716-446655440019'),
+	(1019, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher5', True, '2024-01-20 10:00:00+00', 'teacher5@example.com', 'Teacher Five', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-20 10:00:00+00', '550e8400-e29b-41d4-a716-446655440020'),
+	(1020, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher6', True, '2024-01-21 10:00:00+00', 'teacher6@example.com', 'Teacher Six', NULL, 'avatars/default-avatar.jpg', 'I', 'T', '2024-01-21 10:00:00+00', '550e8400-e29b-41d4-a716-446655440021'),
+	(1021, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher7', True, '2024-01-22 10:00:00+00', 'teacher7@example.com', 'Teacher Seven', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-22 10:00:00+00', '550e8400-e29b-41d4-a716-446655440022'),
+	(1022, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher8', True, '2024-01-23 10:00:00+00', 'teacher8@example.com', 'Teacher Eight', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-23 10:00:00+00', '550e8400-e29b-41d4-a716-446655440023'),
+	(1023, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher9', True, '2024-01-24 10:00:00+00', 'teacher9@example.com', 'Teacher Nine', NULL, 'avatars/default-avatar.jpg', 'W', 'T', '2024-01-24 10:00:00+00', '550e8400-e29b-41d4-a716-446655440024'),
+	(1024, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher10', True, '2024-01-25 10:00:00+00', 'teacher10@example.com', 'Teacher Ten', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-25 10:00:00+00', '550e8400-e29b-41d4-a716-446655440025'),
+	(1025, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher11', True, '2024-01-26 10:00:00+00', 'teacher11@example.com', 'Teacher Eleven', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-26 10:00:00+00', '550e8400-e29b-41d4-a716-446655440026'),
+	(1026, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher12', True, '2024-01-27 10:00:00+00', 'teacher12@example.com', 'Teacher Twelve', NULL, 'avatars/default-avatar.jpg', 'V', 'T', '2024-01-27 10:00:00+00', '550e8400-e29b-41d4-a716-446655440027'),
+	(1027, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher13', True, '2024-01-28 10:00:00+00', 'teacher13@example.com', 'Teacher Thirteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-28 10:00:00+00', '550e8400-e29b-41d4-a716-446655440028'),
+	(1028, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher14', True, '2024-01-29 10:00:00+00', 'teacher14@example.com', 'Teacher Fourteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-29 10:00:00+00', '550e8400-e29b-41d4-a716-446655440029'),
+	(1029, 'pbkdf2_sha256$1000000$HD7QVmBcwRdwW80uL6dGZ1$oKi5U4h/y4/iWAVh84VIFx2s7wpr8xcChLw91I5Afg0=', NULL, 'teacher15', True, '2024-01-30 10:00:00+00', 'teacher15@example.com', 'Teacher Fifteen', NULL, 'avatars/default-avatar.jpg', 'D', 'T', '2024-01-30 10:00:00+00', '550e8400-e29b-41d4-a716-446655440030');
+2026-02-08 02:18:00.762 UTC [40] ERROR:  duplicate key value violates unique constraint "teacher_pkey"
+2026-02-08 02:18:00.762 UTC [40] DETAIL:  Key (user_id)=(1015) already exists.
+2026-02-08 02:18:00.762 UTC [40] STATEMENT:  INSERT INTO teacher (user_id, current_workplace, teacher_type, experience_year, introduction, credentials, created_at, updated_at) VALUES
+	(1015, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-16 10:00:00+00', '2024-01-16 10:00:00+00'),
+	(1016, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-17 10:00:00+00', '2024-01-17 10:00:00+00'),
+	(1017, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-18 10:00:00+00', '2024-01-18 10:00:00+00'),
+	(1018, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-19 10:00:00+00', '2024-01-19 10:00:00+00'),
+	(1019, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-20 10:00:00+00', '2024-01-20 10:00:00+00'),
+	(1020, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-21 10:00:00+00', '2024-01-21 10:00:00+00'),
+	(1021, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-22 10:00:00+00', '2024-01-22 10:00:00+00'),
+	(1022, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-23 10:00:00+00', '2024-01-23 10:00:00+00'),
+	(1023, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-24 10:00:00+00', '2024-01-24 10:00:00+00'),
+	(1024, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-25 10:00:00+00', '2024-01-25 10:00:00+00'),
+	(1025, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-26 10:00:00+00', '2024-01-26 10:00:00+00'),
+	(1026, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-27 10:00:00+00', '2024-01-27 10:00:00+00'),
+	(1027, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-28 10:00:00+00', '2024-01-28 10:00:00+00'),
+	(1028, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-29 10:00:00+00', '2024-01-29 10:00:00+00'),
+	(1029, 'School ABC', 'F', 5, 'Experienced teacher', '{}'::jsonb, '2024-01-30 10:00:00+00', '2024-01-30 10:00:00+00');
+2026-02-08 02:18:00.830 UTC [41] ERROR:  duplicate key value violates unique constraint "student_pkey"
+2026-02-08 02:18:00.830 UTC [41] DETAIL:  Key (user_id)=(1006) already exists.
+2026-02-08 02:18:00.830 UTC [41] STATEMENT:  INSERT INTO student (user_id, cumulative_point, weekly_point, weekly_ai_turn, bonus_ai_turn, completed_test, qualified_test, last_attempt_at, streak_count, max_streak, level, title, created_at, updated_at) VALUES
+	(1006, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-07 10:00:00+00', '2024-01-07 10:00:00+00'),
+	(1007, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-08 10:00:00+00', '2024-01-08 10:00:00+00'),
+	(1008, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-09 10:00:00+00', '2024-01-09 10:00:00+00'),
+	(1009, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-10 10:00:00+00', '2024-01-10 10:00:00+00'),
+	(1010, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-11 10:00:00+00', '2024-01-11 10:00:00+00'),
+	(1011, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-12 10:00:00+00', '2024-01-12 10:00:00+00'),
+	(1012, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-13 10:00:00+00', '2024-01-13 10:00:00+00'),
+	(1013, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-14 10:00:00+00', '2024-01-14 10:00:00+00'),
+	(1014, 0, 0, 4, 0, 0, 0, NULL, 0, 0, 1, 'Beginner', '2024-01-15 10:00:00+00', '2024-01-15 10:00:00+00');
+2026-02-08 02:18:00.902 UTC [42] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-08 02:18:00.902 UTC [42] DETAIL:  Key (id)=(1) already exists.
+2026-02-08 02:18:00.902 UTC [42] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(1, 'aaaa', 'R', 'A1', 'R', 3, 'aaaaaa', 'D', '2026-01-06 15:15:43.261622+07', '2026-01-06 15:15:43.261644+07', 1015);
+2026-02-08 02:18:00.906 UTC [42] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-08 02:18:00.906 UTC [42] DETAIL:  Key (test_id)=(1) already exists.
+2026-02-08 02:18:00.906 UTC [42] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(1, 20);
+2026-02-08 02:18:00.909 UTC [42] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-08 02:18:00.909 UTC [42] DETAIL:  Key (id)=(1) already exists.
+2026-02-08 02:18:00.909 UTC [42] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(1, 1, 1, 'F', 'Description of this part', 'https://example.com/media/tests/1/part1/content.html', 10, '{}'::jsonb),
+	(2, 1, 2, 'F', 'Description of this part', 'https://example.com/media/tests/1/part2/content.html', 10, '{}'::jsonb);
+2026-02-08 02:18:00.912 UTC [42] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-08 02:18:00.912 UTC [42] DETAIL:  Key (id)=(1) already exists.
+2026-02-08 02:18:00.912 UTC [42] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(1, 1, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part1/image1.png"}'::jsonb),
+	(2, 2, 1, 'Question content', 'Explanation for the correct answer', 10, '{"image": "https://example.com/media/tests/1/part2/image2.png"}'::jsonb);
+2026-02-08 02:18:00.916 UTC [42] ERROR:  duplicate key value violates unique constraint "receptive_answer_pkey"
+2026-02-08 02:18:00.916 UTC [42] DETAIL:  Key (id)=(1) already exists.
+2026-02-08 02:18:00.916 UTC [42] STATEMENT:  INSERT INTO receptive_answer (id, receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 1, 'A', 'Option A', true, '{}'::jsonb),
+	(2, 1, 'B', 'Option B', false, '{}'::jsonb),
+	(3, 2, 'A', 'Option A', true, '{"image": "https://example.com/media/tests/1/part2/answerA_image.png"}'::jsonb),
+	(4, 2, 'B', 'Option B', false, '{}'::jsonb);
+2026-02-08 02:18:00.979 UTC [43] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-08 02:18:00.979 UTC [43] DETAIL:  Key (id)=(2) already exists.
+2026-02-08 02:18:00.979 UTC [43] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(2, 'productive test', 'P', 'B1', 'W', 60, 'description of productive test', 'D', '2026-01-21 04:16:47.998+00', '2026-01-21 04:16:47.998+00', 1024);
+2026-02-08 02:18:00.982 UTC [43] ERROR:  duplicate key value violates unique constraint "productive_test_pkey"
+2026-02-08 02:18:00.982 UTC [43] DETAIL:  Key (test_id)=(2) already exists.
+2026-02-08 02:18:00.982 UTC [43] STATEMENT:  INSERT INTO productive_test (test_id, format, topic, description, min_word, glue_text, glue_resources) VALUES
+	(2, 'A', 'topic of productive test', 'https://example.com/media/tests/2/part1/content.html', 250, 'glue text', '{}'::jsonb);
+2026-02-08 02:18:01.320 UTC [46] ERROR:  insert or update on table "receptive_answer" violates foreign key constraint "receptive_answer_receptive_question_i_04d3b6f6_fk_receptive"
+2026-02-08 02:18:01.320 UTC [46] DETAIL:  Key (receptive_question_id)=(2) is not present in table "receptive_question".
+2026-02-08 02:18:01.320 UTC [46] STATEMENT:  INSERT INTO receptive_answer (receptive_question_id, option_label, answer_text, is_correct, resources) VALUES
+	(1, 'C', 'She loved to watch TV', false, '{}'::jsonb),
+	(1, 'D', 'She loved to cook', false, '{}'::jsonb),
+	(2, 'B', 'It was very expensive', false, '{}'::jsonb),
+	(2, 'C', 'It was written in French', false, '{}'::jsonb),
+	(2, 'D', 'It was a gift from her friend', false, '{}'::jsonb);
+2026-02-08 02:18:01.321 UTC [46] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-08 02:18:01.321 UTC [46] DETAIL:  Key (id)=(3) already exists.
+2026-02-08 02:18:01.321 UTC [46] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(3, 'Reading Matching - Job Descriptions', 'R', 'A2', 'R', 20, 'Match job descriptions with the correct job titles', 'P', NOW(), NOW(), 1015);
+2026-02-08 02:18:01.323 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-08 02:18:01.323 UTC [46] DETAIL:  Key (test_id)=(3) already exists.
+2026-02-08 02:18:01.323 UTC [46] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(3, 25);
+2026-02-08 02:18:01.324 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-08 02:18:01.324 UTC [46] DETAIL:  Key (id)=(3) already exists.
+2026-02-08 02:18:01.324 UTC [46] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(3, 3, 1, 'J', 'Match the job descriptions with the correct job titles', 
+	'Read the following job descriptions and match them with the job titles provided below.
+	
+	Job Descriptions:
+	1. This person helps sick people get better. They work in hospitals and clinics.
+	2. This person teaches students in schools. They help children learn new things.
+	3. This person cooks food in restaurants. They create delicious meals for customers.
+	4. This person designs and builds houses and buildings. They use drawings and plans.
+	5. This person drives buses, cars, or trucks. They transport people or goods from one place to another.', 25, '{}'::jsonb);
+2026-02-08 02:18:01.325 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-08 02:18:01.325 UTC [46] DETAIL:  Key (id)=(3) already exists.
+2026-02-08 02:18:01.325 UTC [46] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(3, 3, 1, 'Match description 1', 'Description 1 describes a doctor or nurse', 5, '{}'::jsonb),
+	(4, 3, 2, 'Match description 2', 'Description 2 describes a teacher', 5, '{}'::jsonb),
+	(5, 3, 3, 'Match description 3', 'Description 3 describes a chef or cook', 5, '{}'::jsonb),
+	(6, 3, 4, 'Match description 4', 'Description 4 describes an architect', 5, '{}'::jsonb),
+	(7, 3, 5, 'Match description 5', 'Description 5 describes a driver', 5, '{}'::jsonb);
+2026-02-08 02:18:01.330 UTC [46] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-08 02:18:01.330 UTC [46] DETAIL:  Key (id)=(4) already exists.
+2026-02-08 02:18:01.330 UTC [46] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(4, 'Reading Fill in the Blanks - Daily Routine', 'R', 'A1', 'R', 15, 'Fill in the blanks with appropriate words from the passage', 'P', NOW(), NOW(), 1016);
+2026-02-08 02:18:01.331 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-08 02:18:01.331 UTC [46] DETAIL:  Key (test_id)=(4) already exists.
+2026-02-08 02:18:01.331 UTC [46] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(4, 20);
+2026-02-08 02:18:01.332 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-08 02:18:01.332 UTC [46] DETAIL:  Key (id)=(4) already exists.
+2026-02-08 02:18:01.332 UTC [46] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(4, 4, 1, 'I', 'Fill in the blanks with one word for each blank', 
+	'Complete the following passage by filling in the blanks with one word each.
+	
+	My name is Sarah. I ___ (1) ___ up at 7 o''clock every morning. After getting up, I ___ (2) ___ my teeth and ___ (3) ___ my face. Then I have breakfast with my family. I usually eat bread and drink milk. After breakfast, I ___ (4) ___ to school by bus. School starts at 8:30. I have lunch at school at 12:00. After school, I ___ (5) ___ my homework and then play with my friends.', 20, '{}'::jsonb);
+2026-02-08 02:18:01.332 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-08 02:18:01.332 UTC [46] DETAIL:  Key (id)=(8) already exists.
+2026-02-08 02:18:01.332 UTC [46] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(8, 4, 1, 'Blank (1)', 'The correct word is "wake" - I wake up at 7 o''clock', 4, '{}'::jsonb),
+	(9, 4, 2, 'Blank (2)', 'The correct word is "brush" - I brush my teeth', 4, '{}'::jsonb),
+	(10, 4, 3, 'Blank (3)', 'The correct word is "wash" - I wash my face', 4, '{}'::jsonb),
+	(11, 4, 4, 'Blank (4)', 'The correct word is "go" - I go to school by bus', 4, '{}'::jsonb),
+	(12, 4, 5, 'Blank (5)', 'The correct word is "do" - I do my homework', 4, '{}'::jsonb);
+2026-02-08 02:18:01.340 UTC [46] ERROR:  duplicate key value violates unique constraint "test_pkey"
+2026-02-08 02:18:01.340 UTC [46] DETAIL:  Key (id)=(5) already exists.
+2026-02-08 02:18:01.340 UTC [46] STATEMENT:  INSERT INTO test (id, title, type, level, skill, time, description, status, created_at, updated_at, created_by_id) VALUES
+	(5, 'Reading Comprehension - Long Article', 'R', 'B1', 'R', 30, 'Read a long article and answer multiple choice questions', 'P', NOW(), NOW(), 1017);
+2026-02-08 02:18:01.341 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_test_pkey"
+2026-02-08 02:18:01.341 UTC [46] DETAIL:  Key (test_id)=(5) already exists.
+2026-02-08 02:18:01.341 UTC [46] STATEMENT:  INSERT INTO receptive_test (test_id, total_score) VALUES
+	(5, 40);
+2026-02-08 02:18:01.343 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_part_pkey"
+2026-02-08 02:18:01.343 UTC [46] DETAIL:  Key (id)=(5) already exists.
+2026-02-08 02:18:01.343 UTC [46] STATEMENT:  INSERT INTO receptive_part (id, receptive_test_id, "order", format, description, content, score, resources) VALUES
+	(5, 5, 1, 'G', 'Read the following article and answer the questions', 
+	'The Benefits of Reading
+	
+	Reading is one of the most important skills we can develop. It opens up new worlds and allows us to learn about different cultures, ideas, and perspectives. When we read, we exercise our brain and improve our vocabulary. Reading also helps us develop empathy by allowing us to see the world through other people''s eyes.
+	
+	Many studies have shown that people who read regularly have better memory and cognitive function. Reading can reduce stress and help us relax. It is also a great way to improve our writing skills because we learn new words and sentence structures.
+	
+	In today''s digital age, reading is more accessible than ever. We can read books on our phones, tablets, or e-readers. However, many people still prefer physical books because they enjoy the feeling of turning pages and the smell of paper.
+	
+	Whether you prefer digital or physical books, the most important thing is to read regularly. Even reading for just 20 minutes a day can make a significant difference in your life.', 40, '{}'::jsonb);
+2026-02-08 02:18:01.344 UTC [46] ERROR:  duplicate key value violates unique constraint "receptive_question_pkey"
+2026-02-08 02:18:01.344 UTC [46] DETAIL:  Key (id)=(13) already exists.
+2026-02-08 02:18:01.344 UTC [46] STATEMENT:  INSERT INTO receptive_question (id, receptive_part_id, question_number, content, explanation, score, resources) VALUES
+	(13, 5, 1, 'According to the article, what is one benefit of reading?', 'The article mentions that reading helps us develop empathy', 10, '{}'::jsonb),
+	(14, 5, 2, 'What do studies show about people who read regularly?', 'The article states that people who read regularly have better memory and cognitive function', 10, '{}'::jsonb),
+	(15, 5, 3, 'Why do some people prefer physical books?', 'The article mentions that people enjoy the feeling of turning pages and the smell of paper', 10, '{}'::jsonb),
+	(16, 5, 4, 'How long should you read each day according to the article?', 'The article suggests reading for just 20 minutes a day', 10, '{}'::jsonb);
+2026-02-08 02:22:42.111 UTC [29] LOG:  checkpoint starting: time
+2026-02-08 02:22:44.766 UTC [29] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.616 s, sync=0.018 s, total=2.656 s; sync files=21, longest=0.006 s, average=0.001 s; distance=98 kB, estimate=98 kB; lsn=0/1B4C268, redo lsn=0/1B4C210
